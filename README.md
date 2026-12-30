@@ -1,29 +1,58 @@
 # Waitingway
 
-Dalamud plugin that displays useful FFXIV timers in the server info bar.
+<img src="images/icon.png" alt="Waitingway icon" width="96" align="right">
 
-## Current timer
+Because something is always almost ready.
 
-Ocean Fishing registration opens every two hours at even server-time hours and lasts 15 minutes. The timer uses the exact half-open interval `[HH:00:00, HH:15:00)` internally; tooltip times are converted to the computer's local time zone.
+Waitingway displays useful FFXIV timers in the server info bar.
 
-Deployables tracks all AutoRetainer-known airships and submersibles with a return timestamp. It reports ready vessels first, or the next return countdown when none are ready.
+## Features
 
-## Commands
+- **Ocean Fishing:** registration opens every even UTC hour and lasts 15 minutes. The timer uses the exact half-open interval `[HH:00:00, HH:15:00)`. Tooltip times are converted to your computer's local time zone.
+- **Deployables:** tracks all AutoRetainer-known airships and submersibles with a return timestamp. Ready vessels are shown first, otherwise the next return countdown.
+- **Retainer ventures:** tracks every active venture reported by AutoRetainer.
+- **Custom timers:** daily timers using local computer time or Eorzea time (an Eorzea day lasts 70 real-world minutes). The Custom Timers entry shows the nearest enabled timer and shows `Now` for one real minute at its target.
+- **Notifications:** custom timer completion can print to chat, show a Dalamud toast, and/or open a dismissible popup window. Each option is enabled independently, and each fires once per timer occurrence.
 
-- `/waitingway` opens settings.
-- `/waitingway toggle` toggles the Ocean Fishing entry.
-- `/waitingway toggle deployables` toggles the deployables entry.
-- `/waitingway toggle retainers` toggles the retainer ventures entry.
+## Installation
 
-Deployables and retainer ventures are read through AutoRetainer's IPC when AutoRetainer is installed and available. Waitingway tracks all airships and submersibles with a recorded return time; idle vessels are ignored. Retainer tracking includes every active venture. Each entry hides when AutoRetainer is unavailable or no matching data exists.
+1. In game, open `/xlsettings` → **Experimental**.
+2. Under **Custom Plugin Repositories**, add:
+   `https://raw.githubusercontent.com/baanderson40/dalamud_plugins/main/repo.json`
+3. Save, then install **Waitingway** from `/xlplugins`.
 
-Custom timers are configured in the settings table. They repeat daily using either local computer time or Eorzea time. Eorzea days last 70 real-world minutes. The Custom Timers server-bar entry shows the nearest enabled timer and shows `Now` for one real minute at its target.
+## Requirements
 
-Custom timer completion notifications are global settings. Chat messages, Dalamud toast notifications, and the dismissible popup window can each be enabled independently. Notifications are emitted once per timer occurrence.
+- [AutoRetainer](https://github.com/PunishXIV/AutoRetainer) is optional. It is read through IPC for the deployables and retainer entries, which hide when AutoRetainer is unavailable or has no matching data.
 
-## Build
+## Usage
 
-```text
-dotnet build Waitingway/Waitingway.csproj
-dotnet run --project Waitingway.Tests/Waitingway.Tests.csproj
+| Command | Description |
+|---|---|
+| `/waitingway` | Open settings. |
+| `/waitingway toggle` | Toggle the Ocean Fishing entry. |
+| `/waitingway toggle deployables` | Toggle the deployables entry. |
+| `/waitingway toggle retainers` | Toggle the retainer ventures entry. |
+
+Clicking a server bar entry also opens settings.
+
+## Configuration
+
+Settings control which entries are shown, compact server bar text, custom timers (name, `H:mm`/`HH:mm` time, Local or Eorzea clock, enabled), and the completion notification options.
+
+## Building from source
+
+See the [build guide](https://github.com/baanderson40/dalamud_plugins/blob/main/BUILDING.md).
+
+```powershell
+dotnet build .\Waitingway\Waitingway.csproj -c Release -p:Platform=x64
+dotnet run --project .\Waitingway.Tests\Waitingway.Tests.csproj
 ```
+
+## Support
+
+Report issues on [GitHub Issues](https://github.com/baanderson40/Waitingway/issues).
+
+## License
+
+AGPL-3.0-or-later. See [LICENSE.md](LICENSE.md).

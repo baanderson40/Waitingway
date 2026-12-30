@@ -12,6 +12,12 @@
         <IsPackable>false</IsPackable>
         <Authors>baanderson40</Authors>
         <Product>Waitingway</Product>
-        <PackageId>Waitingway</PackageId>
+        <PackageProjectUrl>https://github.com/baanderson40/Waitingway</PackageProjectUrl>
+        <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
     </PropertyGroup>
+
+    <ItemGroup>
+        <!-- Dalamud loads a dev plugin's icon from images/icon.png next to the DLL. -->
+        <Content Include="..\images\icon.png" Link="images\icon.png" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    </ItemGroup>
 </Project>
