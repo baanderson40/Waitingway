@@ -16,6 +16,8 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool CompactText { get; set; }
 
+    public string Theme { get; set; } = "amethyst-gold";
+
     public bool ChatNotificationsEnabled { get; set; }
 
     public bool ToastNotificationsEnabled { get; set; }

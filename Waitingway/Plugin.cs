@@ -16,6 +16,7 @@ namespace Waitingway;
 public sealed class Plugin : IDalamudPlugin
 {
     private const string CommandName = "/waitingway";
+    private const string CommandAlias = "/wway";
 
     [PluginService]
     internal static IDalamudPluginInterface PluginInterface { get; private set; } = null!;
@@ -59,7 +60,7 @@ public sealed class Plugin : IDalamudPlugin
         configuration = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
         autoRetainerProvider = new AutoRetainerProvider(PluginInterface);
         configurationWindow = new ConfigurationWindow(configuration, SaveConfiguration);
-        timerNotificationWindow = new TimerNotificationWindow();
+        timerNotificationWindow = new TimerNotificationWindow(configuration);
         windowSystem.AddWindow(configurationWindow);
         windowSystem.AddWindow(timerNotificationWindow);
 
@@ -76,6 +77,11 @@ public sealed class Plugin : IDalamudPlugin
         {
             HelpMessage = "Open settings, or use '/waitingway toggle [deployables|retainers]'.",
             ShowInHelp = true,
+        });
+        CommandManager.AddHandler(CommandAlias, new CommandInfo(OnCommand)
+        {
+            HelpMessage = "Alias for /waitingway.",
+            ShowInHelp = false,
         });
 
         PluginInterface.UiBuilder.Draw += windowSystem.Draw;
@@ -95,6 +101,7 @@ public sealed class Plugin : IDalamudPlugin
         PluginInterface.UiBuilder.OpenMainUi -= configurationWindow.Toggle;
         PluginInterface.UiBuilder.OpenConfigUi -= configurationWindow.Toggle;
         CommandManager.RemoveHandler(CommandName);
+        CommandManager.RemoveHandler(CommandAlias);
         oceanFishingEntry.Remove();
         deployableEntry.Remove();
         retainerEntry.Remove();
