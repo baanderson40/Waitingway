@@ -4,6 +4,10 @@
 
 Because something is always almost ready.
 
+[![Latest version](https://img.shields.io/github/v/release/baanderson40/Waitingway?style=for-the-badge&label=Latest%20version&color=8F46C8)](https://github.com/baanderson40/Waitingway/releases/latest)
+[![Total downloads](https://img.shields.io/github/downloads/baanderson40/Waitingway/total?style=for-the-badge&label=Total%20downloads&color=8F46C8)](https://github.com/baanderson40/Waitingway/releases)
+[![Last release](https://img.shields.io/github/release-date/baanderson40/Waitingway?style=for-the-badge&label=Last%20release&color=8F46C8)](https://github.com/baanderson40/Waitingway/releases/latest)
+
 Waitingway displays useful FFXIV timers in the server info bar.
 
 ## Features
@@ -18,7 +22,11 @@ Waitingway displays useful FFXIV timers in the server info bar.
 
 1. In game, open `/xlsettings` → **Experimental**.
 2. Under **Custom Plugin Repositories**, add:
-   `https://raw.githubusercontent.com/baanderson40/dalamud_plugins/main/repo.json`
+
+   ```
+   https://raw.githubusercontent.com/baanderson40/dalamud_plugins/main/repo.json
+   ```
+
 3. Save, then install **Waitingway** from `/xlplugins`.
 
 ## Requirements
